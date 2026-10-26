@@ -1,0 +1,8 @@
+{
+  "name": "Asistente Editorial: Jose Alirio Angel Corredor",
+  "description": "Una aplicación de asistente editorial bilingüe personalizada para Jose Alirio Angel Corredor, diseñada para refinar, enriquecer y preparar manuscritos para su publicación con la ayuda de IA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
