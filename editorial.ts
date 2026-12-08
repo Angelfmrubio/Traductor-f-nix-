@@ -104,16 +104,29 @@ export async function handleEditorialRequest(requestData: GeminiRequest): Promis
     - No añadas comentarios, notas ni te salgas del texto.
     - DEVUELVE ÚNICAMENTE EL TEXTO TRADUCIDO.`;
 
+    let translationResponse;
+    let lastErr: any = null;
+    for (let intento = 0; intento < 2; intento++) {
+      try {
+        translationResponse = await ai.models.generateContent({
+          model,
+          contents: requestData.texto,
+          config: {
+            systemInstruction: systemInstructionForTranslation,
+          },
+        });
+        lastErr = null;
+        break;
+      } catch (e: any) {
+        lastErr = e;
+        const m = e instanceof Error ? e.message : String(e);
+        if (!/503|UNAVAILABLE|high demand|overloaded|429|RESOURCE_EXHAUSTED/i.test(m) || intento === 1) break;
+        await new Promise(r => setTimeout(r, 1500));
+      }
+    }
+    if (lastErr) throw lastErr;
     try {
-      const translationResponse = await ai.models.generateContent({
-        model,
-        contents: requestData.texto,
-        config: {
-          systemInstruction: systemInstructionForTranslation,
-        },
-      });
-
-      const translatedText = (translationResponse.text || '').trim();
+      const translatedText = (translationResponse!.text || '').trim();
 
       const summary = promptLanguage === 'es'
         ? `El texto ha sido traducido exitosamente a ${targetLanguage}. Revisa el resultado y aplícalo si estás de acuerdo.`
