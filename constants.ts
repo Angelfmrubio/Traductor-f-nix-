@@ -1,4 +1,4 @@
-import { Language } from './types';
+import { Language } from './types.js';
 
 export const BOOK_TITLE = "Jose Alirio Angel Corredor";
 

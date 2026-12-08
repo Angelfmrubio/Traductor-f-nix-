@@ -1,6 +1,6 @@
 import { GoogleGenAI, Type } from '@google/genai';
-import type { GeminiRequest, GeminiResponse } from './types';
-import { getMainPrompt } from './constants';
+import type { GeminiRequest, GeminiResponse } from './types.js';
+import { getMainPrompt } from './constants.js';
 
 const responseSchema = {
   type: Type.OBJECT,

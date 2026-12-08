@@ -1,5 +1,5 @@
-import { handleEditorialRequest } from '../editorial';
-import type { GeminiRequest } from '../types';
+import { handleEditorialRequest } from '../editorial.js';
+import type { GeminiRequest } from '../types.js';
 
 export default async function handler(req: any, res: any) {
   if (req.method !== 'POST') {
